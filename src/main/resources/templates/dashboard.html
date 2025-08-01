@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>website</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .logo-top-left {
+      width: 300px;
+      height: 70px;
+    }
+    .performance-card {
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      height:450px;
+    }
+    .card-header {
+      background-color: #0d6efd;
+      color: white;
+      font-weight: bold;
+      font-size: 20px;
+      padding: 20px;
+    }
+    .card-body p {
+      font-size: 18px;
+      margin: 10px 0;
+      font-weight: 500;
+    }
+    .card-body {
+      padding: 30px;
+    }
+    .img-fluid {
+      height: 100%;
+      object-fit: cover;
+      border-left: 1px solid #dee2e6;
+    }
+    .btn-primary {
+      border-radius: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/dashboard">
+        <img th:src="@{/images/logo.png}" class="logo-top-left">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+        aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="/dashboard">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/enquiary">Add Enquiry</a></li>
+          <li class="nav-item"><a class="nav-link" href="/view">View Enquiry</a></li>
+        </ul>
+        <a href="/logout" class="btn btn-primary">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container mt-5 p-3">
+    <div class="card performance-card ">
+      <div class="row g-0">
+        <!-- Performance Text Section -->
+        <div class="col-md-6 text-center d-flex flex-column justify-content-center">
+          <div class="card-header">
+            <p class="mb-0">Your Performance</p>
+          </div>
+          <div class="card-body">
+            <p><strong>Total Enquiries:</strong> [[${list.totalEnq}]]</p>
+            <p><strong>Enrolled:</strong>  [[${list.enrolledEnq}]]</p>
+            <p><strong>Lost:</strong>  [[${list.lostEnq}]]</p>
+          </div>
+        </div>
+
+        <!-- Image Section -->
+        <div class="col-md-6">
+          <img th:src="@{/images/admin.png}" class="img-fluid w-100" >
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

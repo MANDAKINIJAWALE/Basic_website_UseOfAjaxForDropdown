@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enquiry Filter</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-s+UoM5NxG5lcz0jkX4lUqKjscduVb7CVQqcf+VxA4epXq7cJkQh6mr9z5kI5+2i8zR5GZbE3OB0mP1xgGa6Mxg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .filter-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      margin-top: 40px;
+    }
+    .form-select {
+      border-radius: 8px;
+    }
+    .table th {
+      background-color: #0d6efd;
+      color: white;
+    }
+    .table td, .table th {
+      vertical-align: middle;
+    }
+  </style>
+  
+  
+  <script  src="/webjars/jquery/3.7.1/jquery.min.js"></script>
+  
+ <script>
+ 
+   $(document).ready(function()
+		   {
+	          $(".form-select").on("change",function(e){
+	        	  
+	        	  $.ajax({
+	        	  type:"GET",
+	        	  url:"/ajax",
+	        	  data:
+	        		  {
+	        		     mode:$("#mode").val(),
+	        		     status:$("#status").val(),
+	        		     course:$("#course").val()
+	        		  },
+	        	success:function(result)   //The result parameter contains the HTML string or data returned from your /ajax controller.
+	        	{
+	        		$("#tableid").hide();
+	        		$("#tablePortion").html(result);  // so after div tag original table is there after hiding that table
+	        		                                    //we inject table which we get from result so new table will show
+	        	}                           //finaly : view-table is the result of ajax so in place of div tag which contain tablePortion we place this result
+	        	  });  
+	            
+	          });
+		   });
+ 
+ </script>
+  
+  
+</head>
+<body>
+
+<div class="container filter-card">
+
+  <h4 class="text-center text-primary mb-4">Filter Enquiries</h4>
+
+  <!-- Dropdown Row -->
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <label for="mode" class="form-label">Class Mode</label>
+      <select class="form-select" id="mode">
+        <option selected  value="">-- Select Mode --</option>
+        <option>Online</option>
+        <option>Offline</option>
+      </select>
+    </div>
+
+    <div class="col-md-4">
+      <label for="course" class="form-label">Course</label>
+      <select class="form-select" id="course">
+         <option selected  value="">-- Select Course --</option>
+          <option th:each="course:${courses}" th:value="${course}" th:text="${course}"></option>
+      </select>
+    </div>
+
+    <div class="col-md-4">
+      <label for="status" class="form-label">Enquiry Status</label>
+      <select class="form-select" id="status">
+         <option selected  value="">-- Select Status --</option>
+         <option th:each="sta:${enqStatus}" th:value="${sta}" th:text="${sta}"></option>
+      </select>
+    </div>
+  </div>
+
+<div id="tablePortion"></div>
+  <!-- Table Section -->
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover text-center" id="tableid">
+      <thead>
+        <tr>
+          <th>Sr.No</th>
+          <th>Student Name</th>
+          <th>Phone</th>
+          <th>Mode</th>
+          <th>Course</th>
+          <th>Status</th>
+          <th>EnquiryDate</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr  th:each="stud , indexc:${list}">
+          <td>[[${indexc.index+1}]]</td>
+          <td>[[${stud.name}]]</td>
+          <td>[[${stud.mobileNo}]]</td>
+           <td>[[${stud.classMode}]]</td>
+           <td>[[${stud.course}]]</td>
+           <td>[[${stud.enquiaryStatus}]]</td>
+           <td>[[${stud.enquiaryStartDate}]]</td>
+           <td><a th:href="@{'/edit?id='+${stud.id}}" class="btn btn-danger w-100 ">Edit</a></td>
+       
+         
+        </tr>
+      
+        <!-- Add more rows dynamically using Thymeleaf -->
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
